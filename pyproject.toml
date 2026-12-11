@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigc-qa"
+version = "0.1.0"
+description = "验收层 for 本地 AIGC 产线：色带 / 空白 / 边缘 / 接缝 / 冻结"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yang Jiahuo" }]
+dependencies = ["numpy>=1.24", "pillow>=10", "av>=12"]
+
+[project.scripts]
+aigc-qa = "aigc_qa.cli:main"
+
+[tool.setuptools]
+packages = ["aigc_qa"]
