@@ -24,7 +24,7 @@ X0, X1 = 360, W - 70
 def px(v):
     return X0 + int((X1 - X0) * min(v, AXIS_MAX) / AXIS_MAX)
 
-d.text((24, 18), 'aigc-qa  banding score   (0-10 scale, higher = more banding)', fill=(230, 230, 235), font=font)
+d.text((24, 18), 'aigc-qa  banding score   (0-5 scale, higher = more banding)', fill=(230, 230, 235), font=font)
 
 # 阈值线
 for val, label, color in ((WARN, 'warn 2.0', (230, 190, 90)), (FAIL, 'fail 4.0', (220, 100, 100))):
