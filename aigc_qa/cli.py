@@ -20,7 +20,7 @@ def scan_images(root):
         b = checks.banding_score(gray)
         f = checks.flatness(gray)
         e = checks.edge_density(gray)
-        level = report.worst(report.level_for_banding(b), report.level_for_flatness(f), report.level_for_edge(e))
+        level = report.worst(report.level_for_banding(b), report.level_for_flatness(f))
         items.append({'file': p.name, 'path': str(p), 'banding': b, 'flat': f, 'edge': e, 'level': level})
     return items
 

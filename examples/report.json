@@ -1,0 +1,18 @@
+{
+  "kind": "images",
+  "summary": {
+    "total": 1,
+    "fail": 1,
+    "warn": 0
+  },
+  "items": [
+    {
+      "file": "banded-sample.png",
+      "path": "examples\\banded-sample.png",
+      "banding": 4.082502751846138,
+      "flat": 0.26005813479423523,
+      "edge": 0.000431257562013343,
+      "level": "fail"
+    }
+  ]
+}

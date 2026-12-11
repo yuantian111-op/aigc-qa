@@ -8,8 +8,8 @@ data = json.loads((root / 'reports' / 'images.json').read_text(encoding='utf-8')
 items = [i for i in data['items'] if i.get('banding') is not None]
 items.sort(key=lambda i: i['banding'], reverse=True)
 
-AXIS_MAX = 10.0          # 固定坐标轴，阈值才有意义
-WARN, FAIL = 4.0, 8.0
+AXIS_MAX = 5.0          # 固定坐标轴，阈值才有意义
+WARN, FAIL = 2.0, 4.0
 W, H = 1040, 560
 img = Image.new('RGB', (W, H), (18, 18, 22))
 d = ImageDraw.Draw(img)
@@ -27,7 +27,7 @@ def px(v):
 d.text((24, 18), 'aigc-qa  banding score   (0-10 scale, higher = more banding)', fill=(230, 230, 235), font=font)
 
 # 阈值线
-for val, label, color in ((WARN, 'warn 4.0', (230, 190, 90)), (FAIL, 'fail 8.0', (220, 100, 100))):
+for val, label, color in ((WARN, 'warn 2.0', (230, 190, 90)), (FAIL, 'fail 4.0', (220, 100, 100))):
     d.line([px(val), 48, px(val), H - 42], fill=color, width=1)
     d.text((px(val) + 4, 50), label, fill=color, font=small)
 
@@ -43,7 +43,7 @@ for it in items[:9]:
     top += row
 
 d.line([X0, H - 44, X1, H - 44], fill=(70, 70, 80), width=1)
-for t in range(0, 11, 2):
+for t in range(0, 6, 1):
     d.text((px(t) - 6, H - 38), str(t), fill=(120, 125, 135), font=small)
 
 d.text((24, H - 22), 'n=%d  |  all samples below warn threshold  |  source: reports/images.json' % len(items), fill=(120, 125, 135), font=small)

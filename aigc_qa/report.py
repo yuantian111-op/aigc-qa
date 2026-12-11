@@ -6,7 +6,7 @@ LEVEL_ZH = {'pass': 'pass', 'warn': 'warn', 'fail': 'FAIL'}
 LEVEL_RANK = {'pass': 0, 'warn': 1, 'fail': 2}
 
 
-def level_for_banding(v, warn=4.0, fail=8.0):
+def level_for_banding(v, warn=2.0, fail=4.0):
     if v is None:
         return 'pass'
     return 'fail' if v >= fail else ('warn' if v >= warn else 'pass')

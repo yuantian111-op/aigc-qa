@@ -10,7 +10,7 @@
 
 | 指标 | 抓什么 | 怎么算 |
 |---|---|---|
-| `banding` | 渐变里的色带 / 拉丝 | 平坦区竖向梯度的低频残差标准差 |
+| `banding` | 渐变里的色带 / 拉丝 | 平坦区竖向梯度的低频残差标准差（warn 2.0 / fail 4.0） |
 | `flat` | 空白帧、只剩底色的废片 | 灰度标准差 |
 | `edge` | 糊成一团的过曝 / 失焦 | 平均边缘强度 |
 | `seams` / `freezes` | 视频接缝跳变、运动冻结 | 逐帧差的中位数倍数 + 连续静止段 |
@@ -69,6 +69,24 @@ python -m aigc_qa batch ./output
   冻结段：无
   抽样帧 banding 最大 0.8（frame 348）
 ```
+
+## 一个必须失败的样例
+
+`examples/banded-sample.png` 是刻意做出来的 52 级量化渐变（真实世界里色带就是这么来的）。跑一遍：
+
+```bash
+python -m aigc_qa images examples --md examples/report.md
+```
+
+```text
+  file                                            banding    flat    edge  verdict
+  ----------------------------------------------------------------------------------
+  banded-sample.png                                   4.1   0.260  0.0004  FAIL
+
+  合计 1 张：pass 0 / warn 0 / fail 1
+```
+
+退出码 1。它同时也是 `tests/test_fixture.py` 的回归基线——指标一旦漂移，测试先红。
 
 ## 和生成器的关系
 
